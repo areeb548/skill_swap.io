@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Swap | Exchange Skills. Grow Together.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <a class="nav-brand" href="index.html">
+        <img src="https://cdn.jsdelivr.net/gh/tobiasahlin/SpinKit/svg/triangle-path.svg" alt="Skill Swap" width="32" height="32">
+        Skill Swap
+      </a>
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="login.html">Login</a>
+        <a class="btn btn-primary" href="signup.html">Get Started</a>
+      </div>
+    </nav>
+    <section class="hero">
+      <div>
+        <div class="badge">Swap knowledge. Elevate careers.</div>
+        <h1>Unlock the power of shared skills with people who get you.</h1>
+        <p>Skill Swap connects ambitious creators, makers, and professionals ready to trade expertise. Build a profile, list the skills you have, and discover the skills you crave.</p>
+        <div class="nav-cta">
+          <a class="btn btn-primary" href="signup.html">Create your free profile</a>
+          <a class="btn btn-outline" href="#how-it-works">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="profile-chip">
+          <span>🎧 Audio Mixing</span>
+          <span>↔</span>
+          <span>🎬 Video Editing</span>
+        </div>
+        <p style="margin: 24px 0; color: rgba(226,232,240,0.85);">Match with peers who want what you can teach. Swap sessions, collaborate on projects, and headline your growth journey together.</p>
+        <div class="card" style="background: rgba(79, 70, 229, 0.18); border: none;">
+          <h3 style="margin-bottom: 6px;">Create your Skill Stack</h3>
+          <p style="color: rgba(226, 232, 240, 0.75);">Share what you excel at, add what you want to learn, and Skill Swap does the matching magic.</p>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section id="why" class="section container">
+      <h2>Built for creators who learn by doing</h2>
+      <p class="section-subtitle">Whether you are a designer learning code, a marketer mastering video, or a founder sharpening leadership, Skill Swap pairs you with the right people at the right moment.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="feature-icon">🧭</div>
+          <h3>Curated Matches</h3>
+          <p>Smart suggestions based on your goals, availability, and preferred collaboration style.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon">🎯</div>
+          <h3>Goal-Driven Exchanges</h3>
+          <p>Set intentions, track progress, and celebrate micro-wins with every skill swap you complete.</p>
+        </div>
+        <div class="card">
+          <div class="feature-icon">🤝</div>
+          <h3>Community Accountability</h3>
+          <p>Stay motivated with peer feedback, structured check-ins, and momentum-lifting reminders.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section container">
+      <h2>How Skill Swap works</h2>
+      <p class="section-subtitle">It takes three steps to turn your experience into collaborative growth moments.</p>
+      <div class="steps">
+        <div class="step">
+          <span>1</span>
+          <h3>Build your profile</h3>
+          <p>Add the skills you can teach, the ones you crave, and your learning style.</p>
+        </div>
+        <div class="step">
+          <span>2</span>
+          <h3>Get matched instantly</h3>
+          <p>We connect you with people who complement your strengths and goals.</p>
+        </div>
+        <div class="step">
+          <span>3</span>
+          <h3>Swap, learn, and repeat</h3>
+          <p>Schedule sessions, share resources, and level up together in real time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2>Voices from early trailblazers</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p>"I swapped UX critique sessions for webflow builds and doubled my freelance pipeline in a month."</p>
+          <span>— Maya, Product Designer</span>
+        </div>
+        <div class="testimonial">
+          <p>"Teaching marketing funnels for motion design lessons kept me accountable. Skill Swap is my mastermind crew."</p>
+          <span>— Adrian, Growth Marketer</span>
+        </div>
+        <div class="testimonial">
+          <p>"I found a founder buddy to trade leadership advice for AI prototyping. We ship faster together now."</p>
+          <span>— Priya, Startup Founder</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="cta-section">
+        <h3>Bring your talent. Leave with new superpowers.</h3>
+        <p>Join a waitlist of makers already building their Skill Stack. Beta invitations drop weekly.</p>
+        <div class="nav-cta" style="justify-content: center;">
+          <a class="btn btn-primary" href="signup.html">Join the early access</a>
+          <a class="btn btn-outline" href="login.html">I already have an invite</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Skill Swap. Built for curious minds.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

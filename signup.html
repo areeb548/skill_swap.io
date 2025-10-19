@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join Skill Swap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <a class="nav-brand" href="index.html">
+        <img src="https://cdn.jsdelivr.net/gh/tobiasahlin/SpinKit/svg/triangle-path.svg" alt="Skill Swap" width="32" height="32">
+        Skill Swap
+      </a>
+      <div class="nav-cta">
+        <a class="btn btn-outline" href="login.html">Login</a>
+        <a class="btn btn-primary" href="signup.html">Get Started</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-card">
+      <h1 style="font-family: var(--font-heading); font-size: 2.2rem; margin-bottom: 12px;">Create your Skill Swap profile</h1>
+      <p style="color: var(--color-muted); margin-bottom: 32px;">Tell us what you can teach and what you want to learn. We will connect you with peers who spark your growth.</p>
+      <form id="signup-form">
+        <div>
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" required placeholder="Alex Rivera">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="alex@skillswap.app">
+        </div>
+        <div>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" minlength="6" required placeholder="Create a secure password">
+        </div>
+        <div>
+          <label for="skills-have">Skills you can share</label>
+          <textarea id="skills-have" name="skillsHave" rows="3" required placeholder="e.g., Brand storytelling, Notion systems, Pitch coaching"></textarea>
+        </div>
+        <div>
+          <label for="skills-want">Skills you want to learn</label>
+          <textarea id="skills-want" name="skillsWant" rows="3" required placeholder="e.g., Frontend development, TikTok ads, Podcast editing"></textarea>
+        </div>
+        <div class="form-footer">
+          <span>Already have an account? <a href="login.html" style="text-decoration: underline;">Log in</a></span>
+          <button class="btn btn-primary" type="submit">Join Skill Swap</button>
+        </div>
+        <div id="signup-alert" class="alert">Welcome aboard! Redirecting you now...</div>
+        <div id="signup-error" class="alert error">Something went wrong. Please try again.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Skill Swap. Built for curious minds.
+    </div>
+  </footer>
+
+  <script>
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const signupForm = document.getElementById('signup-form');
+    const signupAlert = document.getElementById('signup-alert');
+    const signupError = document.getElementById('signup-error');
+
+    signupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      signupAlert.style.display = 'none';
+      signupError.style.display = 'none';
+
+      const formData = new FormData(signupForm);
+      const name = formData.get('name');
+      const email = formData.get('email');
+      const password = formData.get('password');
+      const skillsHave = formData.get('skillsHave');
+      const skillsWant = formData.get('skillsWant');
+
+      if (!name || !email || !password || !skillsHave || !skillsWant) {
+        signupError.textContent = 'Please fill in all fields to continue.';
+        signupError.style.display = 'block';
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:8080/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            password,
+            skillsHave,
+            skillsWant
+          })
+        });
+
+        if (response.ok) {
+          sessionStorage.setItem('skillSwapAuthenticated', 'true');
+          signupAlert.style.display = 'block';
+          setTimeout(() => {
+            window.location.href = 'coming-soon.html';
+          }, 1200);
+        } else {
+          const errorData = await response.json();
+          signupError.textContent = errorData.error || 'Registration failed';
+          signupError.style.display = 'block';
+        }
+      } catch (error) {
+        signupError.textContent = 'Unable to register. Please check if the server is running.';
+        signupError.style.display = 'block';
+        console.error('Signup error', error);
+      }
+    });
+  </script>
+</body>
+</html>

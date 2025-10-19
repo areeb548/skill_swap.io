@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Swap | Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <a class="nav-brand" href="index.html">
+        <img src="https://cdn.jsdelivr.net/gh/tobiasahlin/SpinKit/svg/triangle-path.svg" alt="Skill Swap" width="32" height="32">
+        Skill Swap
+      </a>
+      <div class="nav-cta">
+        <button class="btn btn-outline" id="logout-btn" type="button">Log out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container" style="padding: 120px 0; text-align: center;">
+    <div class="cta-section" style="max-width: 640px; margin: 0 auto;">
+      <h1 style="font-family: var(--font-heading); margin-bottom: 16px;">Your Skill Stack HQ is almost here</h1>
+      <p style="margin-bottom: 28px;">We are polishing the full Skill Swap experience. Curated matches, live session scheduling, streaks, and more are shipping soon.</p>
+      <div style="display: grid; gap: 16px;">
+        <div style="background: rgba(15, 23, 42, 0.55); border-radius: 18px; padding: 22px; border: 1px solid rgba(148, 163, 184, 0.12); text-align: left;">
+          <h3 style="margin-bottom: 8px;">What is coming next</h3>
+          <ul style="list-style: none; padding: 0; display: grid; gap: 10px; color: rgba(226, 232, 240, 0.8);">
+            <li>• Intelligent skill pairing backed by your goals.</li>
+            <li>• Built-in agendas, templates, and recap notes.</li>
+            <li>• Leaderboards and accountability loops to keep you consistent.</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin: 28px 0 32px; color: rgba(226, 232, 240, 0.85);">Until then, keep exploring the community. We will email you once your personalized dashboard goes live.</p>
+      <a class="btn btn-primary" href="index.html">Back to home</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Skill Swap. Built for curious minds.
+    </div>
+  </footer>
+
+  <script>
+    const yearNode = document.getElementById('year');
+    if (yearNode) {
+      yearNode.textContent = new Date().getFullYear();
+    }
+
+    const authenticated = sessionStorage.getItem('skillSwapAuthenticated');
+    if (authenticated !== 'true') {
+      window.location.href = 'login.html';
+    }
+
+    const logoutBtn = document.getElementById('logout-btn');
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem('skillSwapAuthenticated');
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>

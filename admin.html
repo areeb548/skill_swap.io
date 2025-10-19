@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - User Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <a class="nav-brand" href="index.html">
+        <img src="https://cdn.jsdelivr.net/gh/tobiasahlin/SpinKit/svg/triangle-path.svg" alt="Skill Swap" width="32" height="32">
+        Admin Panel
+      </a>
+    </nav>
+  </header>
+
+  <main class="container" style="padding: 60px 0;">
+    <h1>User Management</h1>
+    <p>View all registered users below.</p>
+    <div id="users-list">
+      <!-- Users will be loaded here -->
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Skill Swap. Admin Panel.
+    </div>
+  </footer>
+
+  <script>
+    const yearNode = document.getElementById('year');
+    if (yearNode) {
+      yearNode.textContent = new Date().getFullYear();
+    }
+
+    async function loadUsers() {
+      try {
+        const response = await fetch('http://localhost:8080/api/users');
+        if (response.ok) {
+          const users = await response.json();
+          displayUsers(users);
+        } else {
+          document.getElementById('users-list').innerHTML = '<p>Error loading users.</p>';
+        }
+      } catch (error) {
+        document.getElementById('users-list').innerHTML = '<p>Unable to connect to server.</p>';
+        console.error('Error loading users:', error);
+      }
+    }
+
+    function displayUsers(users) {
+      const usersList = document.getElementById('users-list');
+      if (users.length === 0) {
+        usersList.innerHTML = '<p>No users registered yet.</p>';
+        return;
+      }
+
+      const usersHtml = users.map(user => `
+        <div class="user-card" style="background: rgba(15, 23, 42, 0.55); border-radius: 18px; padding: 22px; border: 1px solid rgba(148, 163, 184, 0.12); margin-bottom: 16px;">
+          <h3>${user.name}</h3>
+          <p><strong>Email:</strong> ${user.email}</p>
+          <p><strong>Skills to Share:</strong> ${user.skillsHave}</p>
+          <p><strong>Skills Wanted:</strong> ${user.skillsWant}</p>
+          <p><strong>Registered:</strong> ${new Date(user.createdAt).toLocaleDateString()}</p>
+        </div>
+      `).join('');
+
+      usersList.innerHTML = usersHtml;
+    }
+
+    // Load users on page load
+    loadUsers();
+  </script>
+</body>
+</html>
